@@ -21,13 +21,15 @@ class MyOptionsPage(OptionsPage):
         self.api = api
 
 
-def onloaded(api, track, metadata, release_node):
-    api.logger.info(f"on_track_loaded: {metadata}")
+def onloaded(api, album, metadata, release_node):
+    api.logger.info(f"on_album_loaded: {metadata}")
+    api.logger.info(f"on_album_loaded: {album}")
 
     KEY = env["KEY"]  # api.plugin_config["KEY"]
     SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
     username = env["USERNAME"]  # api.plugin_config["USERNAME"]
     password_hash = pylast.md5(env["PASSWORD"])  # api.plugin_config["PASSWORD"]
+    
     txt = """soundtrack, score, instrumental, hair metal,
         2 tone, a cappella, abstract hip-hop, acid, acid jazz,
         acid rock, acid house, acoustic guitar, acoustic rock, adult alternative,
@@ -83,9 +85,10 @@ def onloaded(api, track, metadata, release_node):
         username=username,
         password_hash=password_hash,
     )
-    api.logger.info(track)
-    trck = network.get_track(metadata["albumartist"], metadata["title"])
-    toptags = trck.get_top_tags(limit=10)
+    api.logger.info(album)
+    alb = network.get_album(metadata["albumartist"], metadata["title"])
+    api.logger.info(alb)
+    toptags = alb.get_top_tags(limit=10)
     api.logger.info(toptags)
     filtered = [x for x in toptags if x.item.name.lower() in WHITELIST_SET]
     api.logger.info(filtered)
