@@ -5,12 +5,12 @@ import pylast
 def enable(api: PluginApi):
     """Called when plugin is enabled"""
     tagger = api.tagger
-    config = api.config
+    config = api.plugin_config
 
-    KEY = config.setting['Picard-Last.fm']['KEY']
-    SECRET = config.setting['Picard-Last.fm']['SECRET']
-    username = config.setting['Picard-Last.fm']['USERNAME']
-    password_hash = pylast.md5(config.setting['Picard-Last.fm']['PASSWORD'])
+    KEY = config.get("KEY")
+    SECRET = config.get("SECRET")
+    username = config.get("USERNAME")
+    password_hash = pylast.md5(config.get("PASSWORD"))
     txt = """soundtrack, score, Instrumental, hair metal,
         2 tone, a cappella, abstract hip-hop, acid, acid jazz,
         acid rock, acid house, acoustic guitar, acoustic rock, adult alternative,
