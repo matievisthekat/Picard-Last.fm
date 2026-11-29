@@ -95,6 +95,7 @@ def enable(api: PluginApi):
         api.logger.info(track)
         trck = network.get_track(metadata["albumartist"], metadata["title"])
         toptags = trck.get_top_tags(limit=10)
+        api.logger.info(toptags)
         filtered = [x for x in toptags if x.item.name.lower() in WHITELIST_SET]
         api.logger.info(filtered)
 
