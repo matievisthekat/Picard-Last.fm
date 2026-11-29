@@ -4,7 +4,7 @@ import pylast
 
 def enable(api: PluginApi):
     """Called when plugin is enabled"""
-
+    tagger = api.tagger
     config = api.config
 
     KEY = config.setting['Picard-Last.fm']['KEY']
