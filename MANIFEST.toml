@@ -1,5 +1,5 @@
 uuid = "3038cb90-7b9a-48ab-a804-e5f67ac9461d"  # Generate with: uuidgen or python -c "import uuid; print(uuid.uuid4())"
 name = "Picard-Last.fm"
 description = "Fetch genre from Last.fm tags"
-api = ["3.0"]
+api = ["3.0", "3.1"]
 interfaces = ["qt-gui"]
