@@ -91,7 +91,7 @@ def enable(api: PluginApi):
             password_hash=password_hash,
         )
 
-        toptags = network.get_album(album.artist, album.title).get_top_tags(limit=6)
+        toptags = network.get_album(metadata["artist"], metadata["album"]).get_top_tags(limit=6)
         filtered = [x for x in toptags if x.lower() in WHITELIST_SET]
 
         metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
