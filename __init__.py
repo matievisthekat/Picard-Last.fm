@@ -27,10 +27,10 @@ class MyOptionsPage(OptionsPage):
 
     def save(self):
         # Save to plugin config
-        self.api.plugin_config['KEY'] = self.key_input.text()
-        self.api.plugin_config['SECRET'] = self.secret_input.text()
-        self.api.plugin_config['USERNAME'] = self.username_input.text()
-        self.api.plugin_config['PASSWORD'] = self.password_input.text()
+        # self.api.plugin_config['KEY'] = self.key_input.text()
+        # self.api.plugin_config['SECRET'] = self.secret_input.text()
+        # self.api.plugin_config['USERNAME'] = self.username_input.text()
+        # self.api.plugin_config['PASSWORD'] = self.password_input.text()
 
 
 def enable(api: PluginApi):
