@@ -32,8 +32,8 @@ def enable(api: PluginApi):
     api.register_options_page(MyOptionsPage)
 
 
-    def on_track_loaded(api, track, metadata, release):
-        api.logger.info(f"on_album_loaded: {metadata}")
+    def on_track_loaded(api, track, metadata, track_node, release_node):
+        api.logger.info(f"on_track_loaded: {metadata}")
 
         KEY = env["KEY"]  # api.plugin_config["KEY"]
         SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
