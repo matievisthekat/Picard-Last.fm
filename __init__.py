@@ -4,7 +4,7 @@ import pylast
 
 # Read ./.env file and extract the values of KEY, SECRET, USERNAME, and PASSWORD
 env = {}
-with open('.env', 'r') as f:
+with open('/home/stead/src/Picard-Last.fm/.env', 'r') as f:
     for line in f:
         if '=' in line:
             key, value = line.strip().split('=', 1)
