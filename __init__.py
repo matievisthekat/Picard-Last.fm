@@ -25,7 +25,7 @@ class MyOptionsPage(OptionsPage):
         self.password_input.setText(self.api.plugin_config['PASSWORD'])
 
 
-    def save(self):
+    # def save(self):
         # Save to plugin config
         # self.api.plugin_config['KEY'] = self.key_input.text()
         # self.api.plugin_config['SECRET'] = self.secret_input.text()
