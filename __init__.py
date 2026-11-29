@@ -75,7 +75,7 @@ def onloaded(api, track, metadata, release_node):
     WHITELIST = [i.strip() for i in txt.split(',')]
     WHITELIST_SET = set(WHITELIST)
 
-    api.logger.info(txt)
+    api.logger.info(WHITELIST)
 
     network = pylast.LastFMNetwork(
         api_key=KEY,
