@@ -32,7 +32,7 @@ def enable(api: PluginApi):
     api.register_options_page(MyOptionsPage)
 
 
-    def on_album_loaded(album, metadata):
+    def on_album_loaded(api, album, metadata, release):
         KEY = env["KEY"]  # api.plugin_config["KEY"]
         SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
         username = env["USERNAME"]  # api.plugin_config["USERNAME"]
