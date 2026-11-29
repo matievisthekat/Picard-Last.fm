@@ -33,7 +33,7 @@ def enable(api: PluginApi):
 
 
     def on_album_loaded(api, album, metadata, release):
-        api.logger.debug(f"on_album_loaded: {metadata}")
+        api.logger.info(f"on_album_loaded: {metadata}")
 
         KEY = env["KEY"]  # api.plugin_config["KEY"]
         SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
@@ -94,9 +94,9 @@ def enable(api: PluginApi):
         )
 
         toptags = network.get_album(metadata["artist"], metadata["album"]).get_top_tags(limit=6)
-        api.logger.debug(toptags)
+        api.logger.info(toptags)
         filtered = [x for x in toptags if x.lower() in WHITELIST_SET]
-        api.logger.debug(filtered)
+        api.logger.info(filtered)
 
         metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
         pass
