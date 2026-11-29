@@ -92,9 +92,9 @@ def enable(api: PluginApi):
         )
 
         toptags = network.get_album(metadata["artist"], metadata["album"]).get_top_tags(limit=6)
-        print(toptags)
+        api.logger.debug(toptags)
         filtered = [x for x in toptags if x.lower() in WHITELIST_SET]
-        print(filtered)
+        api.logger.debug(filtered)
 
         metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
         pass
