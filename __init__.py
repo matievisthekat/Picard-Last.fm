@@ -2,22 +2,23 @@ from picard.plugin3.api import PluginApi, OptionsPage
 import pylast
 
 
+# Read ./.env file and extract the values of KEY, SECRET, USERNAME, and PASSWORD
+env = {}
+with open('.env', 'r') as f:
+    for line in f:
+        if '=' in line:
+            key, value = line.strip().split('=', 1)
+            env[key] = value.strip('"')
+
+
 class MyOptionsPage(OptionsPage):
     NAME = 'picard_last.fm'
     TITLE = 'Picard-Last.fm'
     PARENT = 'plugins'
-    OPTIONS: ClassVar[PageOptionConfigs] = {
-        'KEY': {},
-        'SECRET': {},
-        'USERNAME': {},
-        'PASSWORD': {},
-    }
     
-    def __init__(self):
-        super().__init__()
-        # Initialize the UI here
-
-    
+    def __init__(self, api=None, parent=None):
+        super().__init__(parent)
+        self.api = api
 
 
 
@@ -32,13 +33,11 @@ def enable(api: PluginApi):
 
 
     def on_album_loaded(album, metadata):
-        # Do something with album metadata
-
-        KEY = api.plugin_config["KEY"]
-        SECRET = api.plugin_config["SECRET"]
-        username = api.plugin_config["USERNAME"]
-        password_hash = pylast.md5(api.plugin_config["PASSWORD"])
-        txt = """soundtrack, score, Instrumental, hair metal,
+        KEY = env["KEY"]  # api.plugin_config["KEY"]
+        SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
+        username = env["USERNAME"]  # api.plugin_config["USERNAME"]
+        password_hash = pylast.md5(env["PASSWORD"])  # api.plugin_config["PASSWORD"]
+        txt = """soundtrack, score, instrumental, hair metal,
             2 tone, a cappella, abstract hip-hop, acid, acid jazz,
             acid rock, acid house, acoustic guitar, acoustic rock, adult alternative,
             adult contemporary, alternative country, alternative folk,
@@ -93,10 +92,11 @@ def enable(api: PluginApi):
         )
 
         toptags = network.get_album(album.artist, album.title).get_top_tags(limit=6)
-        filtered = [x for x in toptags if x in WHITELIST_SET]
+        filtered = [x for x in toptags if x.lower() in WHITELIST_SET]
 
         metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
         pass
+
 
     api.register_album_metadata_processor(on_album_loaded)
 
