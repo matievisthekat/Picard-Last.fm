@@ -23,7 +23,6 @@ class MyOptionsPage(OptionsPage):
 
 def onloaded(api, album, metadata, release_node):
     api.logger.info(f"on_album_loaded: {metadata}")
-    api.logger.info(f"on_album_loaded: {album}")
 
     KEY = env["KEY"]  # api.plugin_config["KEY"]
     SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
@@ -84,9 +83,9 @@ def onloaded(api, album, metadata, release_node):
         api_secret=SECRET,
         username=username,
         password_hash=password_hash,
-    )
-    api.logger.info(album)
-    alb = network.get_album(metadata["albumartist"], metadata["title"])
+    ) 
+
+    alb = network.get_album(metadata["albumartist"], metadata["album"])
     api.logger.info(alb)
     toptags = alb.get_top_tags(limit=10)
     api.logger.info(toptags)
