@@ -17,12 +17,7 @@ class MyOptionsPage(OptionsPage):
         super().__init__()
         # Initialize the UI here
 
-    def load(self):
-        # Load from plugin config
-        self.key_input.setText(self.api.plugin_config['KEY'])
-        self.secret_input.setText(self.api.plugin_config['SECRET'])
-        self.username_input.setText(self.api.plugin_config['USERNAME'])
-        self.password_input.setText(self.api.plugin_config['PASSWORD'])
+    
 
 
 
