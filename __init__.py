@@ -1,21 +1,28 @@
-from picard.plugin3.api import PluginApi
+from picard.plugin3.api import PluginApi, OptionsPage
 import pylast
+
+
+class MyOptionsPage(OptionsPage):
+    NAME = 'picard_last_fm'
+    TITLE = 'Picard-Last.fm'
+    PARENT = 'plugins'
+    OPTIONS: ClassVar[PageOptionConfigs] = {}
 
 
 def enable(api: PluginApi):
     """Called when plugin is enabled"""
     tagger = api.tagger
-    config = api.plugin_config
 
-    config.register_option("KEY", "")
-    config.register_option("SECRET", "")
-    config.register_option("USERNAME", "")
-    config.register_option("PASSWORD", "")
+    api.plugin_config.register_option("KEY", "")
+    api.plugin_config.register_option("SECRET", "")
+    api.plugin_config.register_option("USERNAME", "")
+    api.plugin_config.register_option("PASSWORD", "")
+    api.register_options_page(MyOptionsPage)
 
-    KEY = config["KEY"]
-    SECRET = config["SECRET"]
-    username = config["USERNAME"]
-    password_hash = pylast.md5(config["PASSWORD"])
+    KEY = api.plugin_config["KEY"]
+    SECRET = api.plugin_config["SECRET"]
+    username = api.plugin_config["USERNAME"]
+    password_hash = pylast.md5(api.plugin_config["PASSWORD"])
     txt = """soundtrack, score, Instrumental, hair metal,
         2 tone, a cappella, abstract hip-hop, acid, acid jazz,
         acid rock, acid house, acoustic guitar, acoustic rock, adult alternative,
@@ -79,3 +86,4 @@ def enable(api: PluginApi):
         pass
 
     api.register_album_metadata_processor(on_album_loaded)
+
