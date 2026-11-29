@@ -63,8 +63,6 @@ def enable(api: PluginApi):
     WHITELIST = [i.strip() for i in txt.split(',')]
     WHITELIST_SET = set(WHITELIST)
 
-    # Register hooks
-    @api.on_album_metadata_loaded
     def on_album_loaded(album, metadata):
         # Do something with album metadata
         network = pylast.LastFMNetwork(
@@ -80,14 +78,4 @@ def enable(api: PluginApi):
         metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
         pass
 
-    @api.register_options_page
-    class MyPluginOptions:
-        def __init__(self, parent=None):
-            # Create options UI
-            pass
-
-
-def disable():
-    """Called when plugin is disabled (optional)"""
-    # Clean up resources if needed
-    pass
+    api.register_album_metadata_processor(on_album_loaded)
