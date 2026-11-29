@@ -7,10 +7,15 @@ def enable(api: PluginApi):
     tagger = api.tagger
     config = api.plugin_config
 
-    KEY = config.get("KEY")
-    SECRET = config.get("SECRET")
-    username = config.get("USERNAME")
-    password_hash = pylast.md5(config.get("PASSWORD"))
+    config.register_option("KEY", "")
+    config.register_option("SECRET", "")
+    config.register_option("USERNAME", "")
+    config.register_option("PASSWORD", "")
+
+    KEY = config["KEY"]
+    SECRET = config["SECRET"]
+    username = config["USERNAME"]
+    password_hash = pylast.md5(config["PASSWORD"])
     txt = """soundtrack, score, Instrumental, hair metal,
         2 tone, a cappella, abstract hip-hop, acid, acid jazz,
         acid rock, acid house, acoustic guitar, acoustic rock, adult alternative,
