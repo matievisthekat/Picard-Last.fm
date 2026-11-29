@@ -7,10 +7,10 @@ class MyOptionsPage(OptionsPage):
     TITLE = 'Picard-Last.fm'
     PARENT = 'plugins'
     OPTIONS: ClassVar[PageOptionConfigs] = {
-        'KEY': {'widgets': ['key_input']},
-        'SECRET': {'widgets': ['secret_input']},
-        'USERNAME': {'widgets': ['username_input']},
-        'PASSWORD': {'widgets': ['password_input']},
+        'KEY': {},
+        'SECRET': {},
+        'USERNAME': {},
+        'PASSWORD': {},
     }
     
     def __init__(self):
@@ -24,13 +24,6 @@ class MyOptionsPage(OptionsPage):
         self.username_input.setText(self.api.plugin_config['USERNAME'])
         self.password_input.setText(self.api.plugin_config['PASSWORD'])
 
-
-    # def save(self):
-        # Save to plugin config
-        # self.api.plugin_config['KEY'] = self.key_input.text()
-        # self.api.plugin_config['SECRET'] = self.secret_input.text()
-        # self.api.plugin_config['USERNAME'] = self.username_input.text()
-        # self.api.plugin_config['PASSWORD'] = self.password_input.text()
 
 
 def enable(api: PluginApi):
