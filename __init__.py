@@ -33,6 +33,8 @@ def enable(api: PluginApi):
 
 
     def on_album_loaded(api, album, metadata, release):
+        api.logger.debug(f"on_album_loaded: {metadata}")
+
         KEY = env["KEY"]  # api.plugin_config["KEY"]
         SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
         username = env["USERNAME"]  # api.plugin_config["USERNAME"]
