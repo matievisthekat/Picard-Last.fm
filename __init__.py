@@ -32,7 +32,7 @@ def enable(api: PluginApi):
     api.register_options_page(MyOptionsPage)
 
 
-    def on_album_loaded(api, album, metadata, release):
+    def on_track_loaded(api, track, metadata, release):
         api.logger.info(f"on_album_loaded: {metadata}")
 
         KEY = env["KEY"]  # api.plugin_config["KEY"]
@@ -92,10 +92,9 @@ def enable(api: PluginApi):
             username=username,
             password_hash=password_hash,
         )
-
-        alb = network.get_album(metadata["albumartist"], metadata["album"])
-        toptags = alb.get_top_tags()
-        api.logger.info(toptags)
+        api.logger.info(track)
+        trck = network.get_track(metadata["albumartist"], metadata["title"])
+        toptags = trck.get_top_tags(limit=10)
         filtered = [x for x in toptags if x.item.name.lower() in WHITELIST_SET]
         api.logger.info(filtered)
 
@@ -103,5 +102,5 @@ def enable(api: PluginApi):
         pass
 
 
-    api.register_album_metadata_processor(on_album_loaded)
+    api.register_track_metadata_processor(on_track_loaded)
 
