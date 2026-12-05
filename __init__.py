@@ -87,7 +87,7 @@ def onloaded(api, album, metadata, release_node):
     api.logger.info(alb)
     toptags = alb.get_top_tags()
     api.logger.info(toptags)
-    filtered = [x for x in toptags if x.item.name.lower() in WHITELIST_SET]
+    filtered = [x for x in toptags if x.name.lower() in WHITELIST_SET]
     api.logger.info(filtered)
 
     metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
