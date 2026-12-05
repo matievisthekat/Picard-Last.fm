@@ -86,7 +86,7 @@ def onloaded(api, album, metadata, release_node):
     alb = network.get_album(metadata['albumartist'], metadata['album'])
     api.logger.info(alb)
     toptags = alb.get_top_tags()
-    api.logger.info(toptags)
+    api.logger.info(toptags[0].item)
     filtered = [x for x in toptags if x.item.name.lower() in WHITELIST]
     api.logger.info(filtered)
 
