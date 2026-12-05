@@ -84,10 +84,8 @@ def onloaded(api, album, metadata, release_node):
     ) 
 
     alb = network.get_album(metadata['albumartist'], metadata['album'])
-    api.logger.info(alb)
     toptags = alb.get_top_tags()
-    api.logger.info(toptags[0].item)
-    filtered = [x for x in toptags if x.item in WHITELIST_SET]
+    filtered = [x for x in toptags if x.item.get_name() in WHITELIST_SET]
     api.logger.info(filtered)
 
     metadata['genre'] = "; ".join(filtered) if filtered else "unknown"
