@@ -40,8 +40,10 @@ def onloaded(api, track, metadata, track_node, release_node):
         password_hash=password_hash,
     ) 
 
-    alb = network.get_track(metadata['albumartist'], metadata['title'])
-    toptags = alb.get_top_tags(limit=10)
+    trck = network.get_track(metadata['albumartist'], metadata['title'])
+    api.logger.info(trck)
+    toptags = trck.get_top_tags(limit=10)
+    api.logger.info(toptags)
     filtered = [x.item.get_name() for x in toptags if x.item.get_name() in WHITELIST_SET]
 
     metadata['genre'] = "; ".join(filtered) if len(filtered) > 0 else "unknown"
