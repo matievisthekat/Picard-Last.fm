@@ -83,7 +83,7 @@ def onloaded(api, album, metadata, release_node):
         password_hash=password_hash,
     ) 
 
-    alb = network.get_album(metadata['artist'], metadata['album'])
+    alb = network.get_album(metadata['albumartist'], metadata['album'])
     api.logger.info(alb)
     toptags = alb.get_top_tags(limit=10)
     api.logger.info(toptags)
