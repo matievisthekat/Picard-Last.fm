@@ -21,8 +21,8 @@ class MyOptionsPage(OptionsPage):
         self.api = api
 
 
-def onloaded(api, album, metadata, release_node):
-    api.logger.info(f"on_album_loaded: {metadata}")
+def onloaded(api, track, metadata, track_node, release_node):
+    api.logger.info(f"on_track_loaded: {metadata}")
 
     KEY = env["KEY"]  # api.plugin_config["KEY"]
     SECRET = env["SECRET"]  # api.plugin_config["SECRET"]
@@ -40,7 +40,7 @@ def onloaded(api, album, metadata, release_node):
         password_hash=password_hash,
     ) 
 
-    alb = network.get_album(metadata['albumartist'], metadata['album'])
+    alb = network.get_track(metadata['albumartist'], metadata['title'])
     toptags = alb.get_top_tags(limit=10)
     filtered = [x.item.get_name() for x in toptags if x.item.get_name() in WHITELIST_SET]
 
@@ -53,5 +53,5 @@ def enable(api: PluginApi):
 
     api.register_options_page(MyOptionsPage)
 
-    api.register_album_metadata_processor(onloaded)
+    api.register_track_metadata_processor(onloaded)
 
