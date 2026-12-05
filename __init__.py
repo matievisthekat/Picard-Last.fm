@@ -51,12 +51,7 @@ def onloaded(api, album, metadata, release_node):
 def enable(api: PluginApi):
     """Called when plugin is enabled"""
 
-    api.plugin_config.register_option("KEY", "")
-    api.plugin_config.register_option("SECRET", "")
-    api.plugin_config.register_option("USERNAME", "")
-    api.plugin_config.register_option("PASSWORD", "")
     api.register_options_page(MyOptionsPage)
-
 
     api.register_album_metadata_processor(onloaded)
 
